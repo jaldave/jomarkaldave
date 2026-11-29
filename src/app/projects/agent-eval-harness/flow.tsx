@@ -11,7 +11,7 @@ const subscribe = (cb: () => void) => {
 
 type Step = { name: string; short: string; text: string; sample: string[] };
 
-export function FlowDiagram({ steps }: { steps: Step[] }) {
+export function FlowDiagram({ steps, intro }: { steps: Step[]; intro?: string }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -32,7 +32,7 @@ export function FlowDiagram({ steps }: { steps: Step[] }) {
   return (
     <div className="card mt-6" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
       <p className="text-sm text-muted">
-        One test case, &ldquo;What is 23 * 19?&rdquo;, followed through the system. Click a step, or let it play.
+        {intro ?? <>One test case, &ldquo;What is 23 * 19?&rdquo;, followed through the system. Click a step, or let it play.</>}
       </p>
 
       <div className="relative mt-6">

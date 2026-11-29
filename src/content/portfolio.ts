@@ -1,4 +1,5 @@
 import { evalHarness } from "./agent-eval-harness";
+import { durableWorkflow } from "./durable-agent-workflow";
 
 export const PRODUCTS = {
   reserva: { name: "Reserva", url: "https://reserva.aldavix.com" },
@@ -59,6 +60,11 @@ export const aiWork: { title: string; text: string; href?: string }[] = [
     text: "Reproducible, scored experiments that decide what to build and what to reject.",
     href: `/projects/${evalHarness.slug}`,
   },
+  {
+    title: "Durable agent workflows",
+    text: "LLM pipelines that survive crashes, retry flaky calls and wait for human approval, without repeating paid work.",
+    href: `/projects/${durableWorkflow.slug}`,
+  },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
@@ -91,6 +97,14 @@ export const projects: {
     stack: ["Python", "Pydantic", "pytest", "GitHub Actions", "Ollama"],
     caseStudyHref: `/projects/${evalHarness.slug}`,
     repoUrl: evalHarness.repoUrl,
+  },
+  {
+    name: durableWorkflow.name,
+    kind: durableWorkflow.kind,
+    text: durableWorkflow.summary,
+    stack: ["TypeScript", "Temporal", "Vitest", "GitHub Actions"],
+    caseStudyHref: `/projects/${durableWorkflow.slug}`,
+    repoUrl: durableWorkflow.repoUrl,
   },
   {
     name: PRODUCTS.reserva.name,
