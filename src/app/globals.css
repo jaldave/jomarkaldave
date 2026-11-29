@@ -8,6 +8,10 @@
   --muted: #5b6475;
   --primary: #2563eb;
   --on-primary: #ffffff;
+  --model-a: #2563eb;
+  --model-b: #f59e0b;
+  --ok: #16a34a;
+  --bad: #dc2626;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +23,10 @@
     --muted: #9aa3b5;
     --primary: #6ea1ff;
     --on-primary: #0b0d12;
+    --model-a: #6ea1ff;
+    --model-b: #fbbf24;
+    --ok: #34d399;
+    --bad: #f87171;
   }
 }
 
@@ -29,6 +37,7 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
   --font-sans: var(--font-inter);
 }
 
@@ -78,10 +87,14 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-inter), 
 @supports (animation-timeline: view()) {
   .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
 }
+.flow-panel { animation: rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
+.flow-line { animation: rise 0.45s cubic-bezier(.2,.8,.2,1) both; }
+.flow-dot { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .reveal { animation: none !important; }
+  .rise, .reveal, .flow-panel, .flow-line, .flow-dot { animation: none !important; }
   .card, .btn { transition: none; }
 }
