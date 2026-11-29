@@ -88,6 +88,21 @@ export const durableWorkflow = {
     },
   ],
 
+  uses: [
+    {
+      title: "Review with a sign-off",
+      text: "Contracts, invoices or reports where an LLM drafts and checks, and a person approves before anything goes out. The approval can wait for days.",
+    },
+    {
+      title: "Drafted replies a person approves",
+      text: "Support or customer messages that a model writes and a manager releases. A crash or deploy must not lose the draft or send it twice.",
+    },
+    {
+      title: "Long research and drafting jobs",
+      text: "Multi-step pipelines where every call is paid. After a restart, only the unfinished call runs again.",
+    },
+  ],
+
   tests: [
     "Happy path, and the revision loop.",
     "A reviewer that never accepts, and a model that claims \"accepted\" with a low score.",

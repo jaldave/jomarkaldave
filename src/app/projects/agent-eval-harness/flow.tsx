@@ -26,7 +26,6 @@ export function FlowDiagram({ steps, intro }: { steps: Step[]; intro?: string })
     return () => clearInterval(t);
   }, [playing, hovered, steps.length]);
 
-  const step = steps[active];
   const progress = (active / (steps.length - 1)) * 100;
 
   return (
@@ -60,16 +59,25 @@ export function FlowDiagram({ steps, intro }: { steps: Step[]; intro?: string })
         </ol>
       </div>
 
-      <div key={active} className="flow-panel mt-6 rounded-xl border border-line bg-bg p-5" aria-live="polite">
-        <p className="text-sm font-semibold text-primary">Step {active + 1} of {steps.length} &middot; {step.name}</p>
-        <p className="mt-2 text-muted">{step.text}</p>
-        <div className="mt-4 rounded-lg border border-line bg-surface p-4 font-mono text-sm">
-          {step.sample.map((line, i) => (
-            <p key={line} className="flow-line" style={{ animationDelay: `${i * 220}ms` }}>
-              <span className="select-none text-primary">&rsaquo; </span>{line}
-            </p>
-          ))}
-        </div>
+      {/* All panels share one grid cell, so the box is as tall as the longest step and the page below never moves. */}
+      <div className="mt-6 grid">
+        {steps.map((s, i) => {
+          const on = i === active;
+          return (
+            <div key={s.name} className={`rounded-xl border border-line bg-bg p-5 [grid-area:1/1] ${on ? "flow-panel" : "invisible"}`}
+              aria-hidden={!on} aria-live={on ? "polite" : undefined}>
+              <p className="text-sm font-semibold text-primary">Step {i + 1} of {steps.length} &middot; {s.name}</p>
+              <p className="mt-2 text-muted">{s.text}</p>
+              <div className="mt-4 rounded-lg border border-line bg-surface p-4 font-mono text-sm">
+                {s.sample.map((line, j) => (
+                  <p key={line} className="flow-line" style={{ animationDelay: `${j * 220}ms` }}>
+                    <span className="select-none text-primary">&rsaquo; </span>{line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">

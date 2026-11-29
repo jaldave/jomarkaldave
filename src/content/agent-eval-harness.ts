@@ -178,6 +178,21 @@ export const evalHarness = {
     ],
   },
 
+  uses: [
+    {
+      title: "A CI gate for any prompt-based feature",
+      text: "Support bots, extraction and classification steps. A prompt or model change that drops the pass rate fails the build before it ships.",
+    },
+    {
+      title: "Choosing a model by results",
+      text: "Two models tied at 100% on the easy suite and split by 38 points on the hard one. The test, not the price list, decides which model is worth paying for.",
+    },
+    {
+      title: "Catching quiet regressions",
+      text: "A cheaper model or a prompt tweak can break answers without any error. A saved baseline and a cost and latency report make the change visible.",
+    },
+  ],
+
   findings: [
     "The original 25-case benchmark is too easy: both models score 100%, so only latency separates them. The hard suite fixes that and shows a 38-point gap.",
     "The LLM judge was lenient on a hard constraint. It passed a three-part email as having two sentences in the body. Length limits now have deterministic scorers (word_count, sentences).",

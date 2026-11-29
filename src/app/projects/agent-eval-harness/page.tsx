@@ -176,6 +176,16 @@ export default function AgentEvalHarness() {
         {p.hard.takeaways.map((t) => <li key={t}>{t}</li>)}
       </ul>
 
+      <h2 className={h2}>Where this applies</h2>
+      <div className="mt-6 space-y-4">
+        {p.uses.map((u) => (
+          <article key={u.title} className={card}>
+            <h3 className="font-display text-lg font-bold">{u.title}</h3>
+            <p className="mt-2 text-muted">{u.text}</p>
+          </article>
+        ))}
+      </div>
+
       <h2 className={h2}>Charts from the runs</h2>
       <p className="mt-4 max-w-2xl text-muted">{p.results.intro}</p>
       <div className="mt-6 space-y-8">

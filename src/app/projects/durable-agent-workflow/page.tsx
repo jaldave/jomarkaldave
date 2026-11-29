@@ -116,6 +116,16 @@ export default function DurableAgentWorkflow() {
         ))}
       </div>
 
+      <h2 className={h2}>Where this applies</h2>
+      <div className="mt-6 space-y-4">
+        {p.uses.map((u) => (
+          <article key={u.title} className={card}>
+            <h3 className="font-display text-lg font-bold">{u.title}</h3>
+            <p className="mt-2 text-muted">{u.text}</p>
+          </article>
+        ))}
+      </div>
+
       <h2 className={h2}>Tests</h2>
       <p className="mt-4 max-w-2xl text-muted">15 tests run with no model and no external server. They cover:</p>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-primary">
