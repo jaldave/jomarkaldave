@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { aiWork, education, experience, person, profile, projects, skills } from "@/content/portfolio";
 
 const h2 = "mt-16 text-2xl font-bold";
@@ -42,6 +43,7 @@ export default function Home() {
           <article key={a.title} className="rounded-2xl border border-line bg-surface p-6">
             <h3 className="font-semibold">{a.title}</h3>
             <p className="mt-2 text-muted">{a.text}</p>
+            {a.href && <Link href={a.href} className={`${link} mt-4 inline-flex`}>Read the case study &rarr;</Link>}
           </article>
         ))}
       </div>
@@ -59,7 +61,13 @@ export default function Home() {
             <ul className="mt-4 flex flex-wrap gap-2">
               {p.stack.map((s) => <li key={s} className="rounded-full bg-bg px-3 py-1 text-xs font-medium ring-1 ring-line">{s}</li>)}
             </ul>
-            {p.url && <a href={p.url} className={`${link} mt-4 inline-flex`}>Visit {p.name} &rarr;</a>}
+            {(p.url || p.caseStudyHref || p.repoUrl) && (
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {p.url && <a href={p.url} className={link}>Visit {p.name} &rarr;</a>}
+                {p.caseStudyHref && <Link href={p.caseStudyHref} className={link}>Case study &rarr;</Link>}
+                {p.repoUrl && <a href={p.repoUrl} rel="noopener" className={link}>GitHub &rarr;</a>}
+              </div>
+            )}
           </article>
         ))}
       </div>

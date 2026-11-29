@@ -1,3 +1,5 @@
+import { evalHarness } from "./agent-eval-harness";
+
 export const PRODUCTS = {
   reserva: { name: "Reserva", url: "https://reserva.aldavix.com" },
   husaya: { name: "Husaya", url: "https://husaya.vercel.app/" },
@@ -39,7 +41,7 @@ export const experience: {
   },
 ];
 
-export const aiWork: { title: string; text: string }[] = [
+export const aiWork: { title: string; text: string; href?: string }[] = [
   {
     title: "AI-assisted testing",
     text: "Generating and repairing automated tests from code changes, with fixes reviewed by a human before they land.",
@@ -55,6 +57,7 @@ export const aiWork: { title: string; text: string }[] = [
   {
     title: "LLM evaluation",
     text: "Reproducible, scored experiments that decide what to build and what to reject.",
+    href: `/projects/${evalHarness.slug}`,
   },
 ];
 
@@ -78,7 +81,17 @@ export const projects: {
   stack: string[];
   url?: string;
   status?: string;
+  caseStudyHref?: string;
+  repoUrl?: string;
 }[] = [
+  {
+    name: evalHarness.name,
+    kind: evalHarness.kind,
+    text: evalHarness.summary + " Runs against Anthropic, OpenAI-compatible and local models.",
+    stack: ["Python", "Pydantic", "pytest", "GitHub Actions", "Ollama"],
+    caseStudyHref: `/projects/${evalHarness.slug}`,
+    repoUrl: evalHarness.repoUrl,
+  },
   {
     name: PRODUCTS.reserva.name,
     kind: "SaaS product",
