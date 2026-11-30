@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { person, profile } from "@/content/portfolio";
 import "./globals.css";
 
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
-      <body className="relative">{children}</body>
+      <body className="relative">{children}
+        <Analytics />
+      </body>
     </html>
   );
 }
