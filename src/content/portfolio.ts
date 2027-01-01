@@ -1,11 +1,6 @@
 import { evalHarness } from "./agent-eval-harness";
 import { durableWorkflow } from "./durable-agent-workflow";
 
-export const PRODUCTS = {
-  reserva: { name: "Reserva", url: "https://reserva.aldavix.com" },
-  husaya: { name: "Husaya", url: "https://husaya.vercel.app/" },
-};
-
 export const profile = {
   title: "Senior Software Engineer",
   tagline: "AI-augmented full-stack engineering",
@@ -107,19 +102,17 @@ export const projects: {
     repoUrl: durableWorkflow.repoUrl,
   },
   {
-    name: PRODUCTS.reserva.name,
+    name: "Online booking SaaS",
     kind: "SaaS product",
     text: "Multi-tenant online booking for appointment businesses. Per-business booking pages, calendar management and a chat-style search on the landing page.",
     stack: ["Next.js", "PostgreSQL", "Tailwind", "Playwright"],
-    url: PRODUCTS.reserva.url,
     status: "Live",
   },
   {
-    name: PRODUCTS.husaya.name,
+    name: "Skills learning platform",
     kind: "Platform",
     text: "A skills learning platform that issues certificates employers can verify.",
     stack: ["Next.js", "Prisma", "PostgreSQL", "Tailwind"],
-    url: PRODUCTS.husaya.url,
     status: "Live",
   },
   {
@@ -145,7 +138,7 @@ export const projects: {
     status: "Live",
   },
   {
-    name: "Aldavix Leads",
+    name: "Inquiry inbox",
     kind: "Internal tool",
     text: "Inquiry inbox that receives website form submissions through an intake API, with statuses and manual entry.",
     stack: ["Next.js", "PostgreSQL", "Vitest"],
@@ -159,5 +152,4 @@ export const person = {
   email: "aldavejomark89@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/jomark-aldave-439ba7a2",
   githubUrl: "https://github.com/jaldave",
-  studio: { name: "Aldavix", url: "https://aldavix.com" },
 };

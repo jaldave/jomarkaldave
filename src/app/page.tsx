@@ -32,7 +32,6 @@ export default function Home() {
             {person.email && <a className="btn btn-primary" href={`mailto:${person.email}`}>Say hello &rarr;</a>}
             {person.linkedinUrl && <a className="btn" href={person.linkedinUrl} rel="noopener">LinkedIn</a>}
             {person.githubUrl && <a className="btn" href={person.githubUrl} rel="noopener">GitHub</a>}
-            <a className="btn" href={person.studio.url}>{person.studio.name} &middot; my studio</a>
           </nav>
         </div>
         <div className="rise shrink-0" style={{ "--i": 2 } as React.CSSProperties}>

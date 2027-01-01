@@ -20,4 +20,3 @@ All text lives in `src/content/portfolio.ts`: profile, experience, AI work, proj
 ## Links
 
 - LinkedIn: https://www.linkedin.com/in/jomark-aldave-439ba7a2
-- Studio: https://aldavix.com
